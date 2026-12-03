@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grupo Javal | Sufragio</title>
+    <link rel="stylesheet" href="/css/home.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <aside class="sidebar">
+        <div class="logo">
+          <div class="logo-icon">GJ</div>
+          <div class="logo-text">
+            <h2>GRUPO JAVAL</h2>
+            <span>Sistema Electoral</span>
+          </div>
+        </div>
+
+        <div class="menu-title">MENÚ PRINCIPAL</div>
+
+        <nav class="menu">
+          <a href="home.html" class="menu-item">
+            <span class="menu-icon">▦</span>
+            <span>Inicio</span>
+          </a>
+
+          <a href="trabajadores.html" class="menu-item">
+            <span class="menu-icon">♙</span>
+            <span>Trabajadores</span>
+          </a>
+
+          <a href="equipos.html" class="menu-item">
+            <span class="menu-icon">▤</span>
+            <span>Equipos electorales</span>
+          </a>
+
+          <a href="sufragio.html" class="menu-item active">
+            <span class="menu-icon">☑</span>
+            <span>Sufragio</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="admin-card">
+            <div class="admin-avatar">AD</div>
+            <div class="admin-info">
+              <strong>Administrador</strong>
+              <span>Panel de gestión</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="breadcrumb">Inicio / Sufragio</p>
+            <h1>Votación electoral</h1>
+          </div>
+
+          <span class="system-status">
+            <span class="status-dot"></span>
+            Sistema electoral
+          </span>
+        </header>
+
+        <section class="welcome-section">
+          <span class="section-label">PARTICIPACIÓN ELECTORAL</span>
+          <h2>Emisión del voto</h2>
+          <p>
+            Identifícate con tu DNI, revisa los candidatos y registra tu voto de
+            manera segura.
+          </p>
+        </section>
+
+        <!-- INFORMACIÓN DEL PROCESO -->
+        <section class="election-section">
+          <div class="election-header">
+            <div>
+              <span class="section-label">PROCESO ELECTORAL</span>
+              <h3>Elección de representante de los trabajadores</h3>
+            </div>
+
+            <span class="status-badge">
+              <span></span>
+              PENDIENTE
+            </span>
+          </div>
+
+          <div class="election-details">
+            <div class="detail">
+              <span>Periodo</span>
+              <strong>2027 - 2028</strong>
+            </div>
+
+            <div class="detail">
+              <span>Fecha de elección</span>
+              <strong>15 de enero de 2027</strong>
+            </div>
+
+            <div class="detail">
+              <span>Horario</span>
+              <strong>08:00 a 16:00</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- IDENTIFICACIÓN -->
+        <section class="page-panel voter-panel">
+          <div class="panel-header">
+            <div>
+              <span class="section-label">PASO 01</span>
+              <h2>Identificación del trabajador</h2>
+            </div>
+          </div>
+
+          <p class="panel-description">
+            Ingresa tu número de DNI para verificar tu identidad y comprobar que
+            todavía no hayas votado en este proceso.
+          </p>
+
+          <form class="dni-form">
+            <div class="form-group dni-input-group">
+              <label for="dni-votante">Número de DNI</label>
+              <input
+                type="text"
+                id="dni-votante"
+                maxlength="8"
+                placeholder="Ingresa tus 8 dígitos"
+              />
+            </div>
+
+            <button type="button" class="btn-primary" disabled>
+              Verificar identidad
+            </button>
+          </form>
+
+          <div class="warning-box">
+            <span>ⓘ</span>
+            <p>
+              La votación todavía no está habilitada. Podrás emitir tu voto
+              durante la fecha y el horario establecidos cuando el proceso se
+              encuentre activo.
+            </p>
+          </div>
+        </section>
+
+        <!-- CANDIDATOS -->
+        <section class="page-panel">
+          <div class="panel-header">
+            <div>
+              <span class="section-label">PASO 02</span>
+              <h2>Selecciona tu candidato</h2>
+            </div>
+          </div>
+
+          <p class="panel-description">
+            Estos son los candidatos registrados para el proceso electoral.
+          </p>
+
+          <div class="voting-candidates">
+            <article class="voting-card disabled-card">
+              <div class="candidate-avatar">CG</div>
+
+              <div class="voting-card-info">
+                <span class="candidate-number">CANDIDATO 01</span>
+                <h3>Carlos García</h3>
+                <p>Unidos por el cambio</p>
+              </div>
+
+              <input type="radio" name="candidato" disabled />
+            </article>
+
+            <article class="voting-card disabled-card">
+              <div class="candidate-avatar">MT</div>
+
+              <div class="voting-card-info">
+                <span class="candidate-number">CANDIDATO 02</span>
+                <h3>María Torres</h3>
+                <p>Un futuro mejor para todos</p>
+              </div>
+
+              <input type="radio" name="candidato" disabled />
+            </article>
+
+            <article class="voting-card disabled-card">
+              <div class="candidate-avatar">JR</div>
+
+              <div class="voting-card-info">
+                <span class="candidate-number">CANDIDATO 03</span>
+                <h3>José Ramírez</h3>
+                <p>Trabajo y compromiso</p>
+              </div>
+
+              <input type="radio" name="candidato" disabled />
+            </article>
+          </div>
+
+          <div class="vote-confirmation">
+            <div>
+              <h3>Confirmación del voto</h3>
+              <p>
+                Una vez confirmado, tu voto será registrado y no podrá
+                modificarse.
+              </p>
+            </div>
+
+            <button type="button" class="btn-primary" disabled>
+              Confirmar voto
+            </button>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <span>© 2026 Grupo Javal</span>
+          <span>Sistema de gestión electoral</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

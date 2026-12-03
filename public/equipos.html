@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grupo Javal | Equipos electorales</title>
+   <link rel="stylesheet" href="/css/home.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <aside class="sidebar">
+        <div class="logo">
+          <div class="logo-icon">GJ</div>
+          <div class="logo-text">
+            <h2>GRUPO JAVAL</h2>
+            <span>Sistema Electoral</span>
+          </div>
+        </div>
+
+        <div class="menu-title">MENÚ PRINCIPAL</div>
+
+        <nav class="menu">
+          <a href="home.html" class="menu-item">
+            <span class="menu-icon">▦</span>
+            <span>Inicio</span>
+          </a>
+
+          <a href="trabajadores.html" class="menu-item">
+            <span class="menu-icon">♙</span>
+            <span>Trabajadores</span>
+          </a>
+
+          <a href="equipos.html" class="menu-item active">
+            <span class="menu-icon">▤</span>
+            <span>Equipos electorales</span>
+          </a>
+
+          <a href="sufragio.html" class="menu-item">
+            <span class="menu-icon">☑</span>
+            <span>Sufragio</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="admin-card">
+            <div class="admin-avatar">AD</div>
+            <div class="admin-info">
+              <strong>Administrador</strong>
+              <span>Panel de gestión</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="breadcrumb">Inicio / Equipos electorales</p>
+            <h1>Gestión electoral</h1>
+          </div>
+
+          <span class="system-status">
+            <span class="status-dot"></span>
+            Sistema electoral
+          </span>
+        </header>
+
+        <section class="welcome-section">
+          <span class="section-label">ADMINISTRACIÓN ELECTORAL</span>
+          <h2>Equipos electorales</h2>
+          <p>
+            Gestiona los procesos electorales, sus candidatos y las propuestas
+            presentadas para cada elección.
+          </p>
+        </section>
+
+     
+        <section class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon workers-icon">▤</div>
+            <div>
+              <span>Procesos electorales</span>
+              <strong>3</strong>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon candidates-icon">♟</div>
+            <div>
+              <span>Candidatos registrados</span>
+              <strong>9</strong>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon votes-icon">☷</div>
+            <div>
+              <span>Propuestas registradas</span>
+              <strong>27</strong>
+            </div>
+          </article>
+        </section>
+
+    
+        <section class="page-panel">
+          <div class="panel-header">
+            <div>
+              <span class="section-label">MÓDULO 01</span>
+              <h2>Procesos electorales</h2>
+            </div>
+
+            <button type="button" class="btn-primary">+ Nuevo proceso</button>
+          </div>
+
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Objetivo</th>
+                  <th>Periodo</th>
+                  <th>Fecha de elección</th>
+                  <th>Horario</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>4</td>
+                  <td>Elegir al representante de los trabajadores</td>
+                  <td>2027 - 2028</td>
+                  <td>15/01/2027</td>
+                  <td>08:00 - 16:00</td>
+                  <td><span class="badge-pending">Pendiente</span></td>
+                  <td><button class="action-edit">Ver</button></td>
+                </tr>
+
+                <tr>
+                  <td>5</td>
+                  <td>Elegir al comité de seguridad laboral</td>
+                  <td>2026 - 2027</td>
+                  <td>10/12/2026</td>
+                  <td>08:00 - 16:00</td>
+                  <td><span class="badge-pending">Pendiente</span></td>
+                  <td><button class="action-edit">Ver</button></td>
+                </tr>
+
+                <tr>
+                  <td>6</td>
+                  <td>Elegir al delegado de bienestar laboral</td>
+                  <td>2025 - 2026</td>
+                  <td>15/12/2025</td>
+                  <td>08:00 - 16:00</td>
+                  <td><span class="badge-finished">Finalizado</span></td>
+                  <td><button class="action-edit">Ver</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="page-panel">
+          <div class="panel-header">
+            <div>
+              <span class="section-label">MÓDULO 02</span>
+              <h2>Candidatos registrados</h2>
+            </div>
+
+            <button type="button" class="btn-primary">+ Nuevo candidato</button>
+          </div>
+
+          <div class="table-toolbar">
+            <select>
+              <option>Proceso 4 - Representante de trabajadores</option>
+              <option>Proceso 5 - Comité de seguridad laboral</option>
+              <option>Proceso 6 - Delegado de bienestar laboral</option>
+            </select>
+          </div>
+
+          <div class="candidate-list">
+            <article class="candidate-management-card">
+              <div class="candidate-avatar">CG</div>
+
+              <div class="candidate-management-info">
+                <span class="candidate-number">CANDIDATO 01</span>
+                <h3>Carlos García</h3>
+                <p>Unidos por el cambio</p>
+              </div>
+
+              <div class="candidate-actions">
+                <button class="action-edit">Editar</button>
+                <button class="action-delete">Eliminar</button>
+              </div>
+            </article>
+
+            <article class="candidate-management-card">
+              <div class="candidate-avatar">MT</div>
+
+              <div class="candidate-management-info">
+                <span class="candidate-number">CANDIDATO 02</span>
+                <h3>María Torres</h3>
+                <p>Un futuro mejor para todos</p>
+              </div>
+
+              <div class="candidate-actions">
+                <button class="action-edit">Editar</button>
+                <button class="action-delete">Eliminar</button>
+              </div>
+            </article>
+
+            <article class="candidate-management-card">
+              <div class="candidate-avatar">JR</div>
+
+              <div class="candidate-management-info">
+                <span class="candidate-number">CANDIDATO 03</span>
+                <h3>José Ramírez</h3>
+                <p>Trabajo y compromiso</p>
+              </div>
+
+              <div class="candidate-actions">
+                <button class="action-edit">Editar</button>
+                <button class="action-delete">Eliminar</button>
+              </div>
+            </article>
+          </div>
+
+          <p class="table-note">
+            El proceso seleccionado admite un máximo de cinco candidatos.
+          </p>
+        </section>
+
+     
+        <section class="page-panel">
+          <div class="panel-header">
+            <div>
+              <span class="section-label">MÓDULO 03</span>
+              <h2>Propuestas de candidatos</h2>
+            </div>
+
+            <button type="button" class="btn-primary">+ Nueva propuesta</button>
+          </div>
+
+          <div class="proposal-grid">
+            <article class="proposal-card">
+              <div class="proposal-title">
+                <div class="candidate-avatar">CG</div>
+                <div>
+                  <h3>Carlos García</h3>
+                  <span>3 propuestas</span>
+                </div>
+              </div>
+
+              <ul>
+                <li>
+                  Mejorar la comunicación entre trabajadores y directivos.
+                </li>
+                <li>Promover reuniones mensuales de coordinación.</li>
+                <li>Impulsar actividades de integración laboral.</li>
+              </ul>
+            </article>
+
+            <article class="proposal-card">
+              <div class="proposal-title">
+                <div class="candidate-avatar">MT</div>
+                <div>
+                  <h3>María Torres</h3>
+                  <span>3 propuestas</span>
+                </div>
+              </div>
+
+              <ul>
+                <li>Implementar capacitaciones para los trabajadores.</li>
+                <li>Promover oportunidades de crecimiento laboral.</li>
+                <li>Mejorar los canales de atención al trabajador.</li>
+              </ul>
+            </article>
+
+            <article class="proposal-card">
+              <div class="proposal-title">
+                <div class="candidate-avatar">JR</div>
+                <div>
+                  <h3>José Ramírez</h3>
+                  <span>3 propuestas</span>
+                </div>
+              </div>
+
+              <ul>
+                <li>Crear espacios para recibir sugerencias.</li>
+                <li>Fomentar el trabajo en equipo.</li>
+                <li>Promover el reconocimiento al desempeño.</li>
+              </ul>
+            </article>
+          </div>
+
+          <p class="table-note">
+            Cada candidato debe registrar al menos tres propuestas.
+          </p>
+        </section>
+
+        <footer class="footer">
+          <span>© 2026 Grupo Javal</span>
+          <span>Sistema de gestión electoral</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
