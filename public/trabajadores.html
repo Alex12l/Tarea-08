@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Grupo Javal | Trabajadores</title>
+
+    <link rel="stylesheet" href="/css/home.css" />
+  </head>
+
+  <body>
+    <div class="dashboard">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="logo">
+          <div class="logo-icon">GJ</div>
+
+          <div class="logo-text">
+            <h2>GRUPO JAVAL</h2>
+            <span>Sistema Electoral</span>
+          </div>
+        </div>
+
+        <div class="menu-title">MENÚ PRINCIPAL</div>
+
+        <nav class="menu">
+          <a href="/home" class="menu-item">
+            <span class="menu-icon">▦</span>
+            <span>Inicio</span>
+          </a>
+
+          <a href="/trabajadores" class="menu-item active">
+            <span class="menu-icon">♙</span>
+            <span>Trabajadores</span>
+          </a>
+
+          <a href="/equipos" class="menu-item">
+            <span class="menu-icon">▤</span>
+            <span>Equipos electorales</span>
+          </a>
+
+          <a href="/sufragio" class="menu-item">
+            <span class="menu-icon">☑</span>
+            <span>Sufragio</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="admin-card">
+            <div class="admin-avatar">AD</div>
+
+            <div class="admin-info">
+              <strong>Administrador</strong>
+              <span>Panel de gestión</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CONTENIDO PRINCIPAL -->
+      <main class="main-content">
+        <!-- ENCABEZADO -->
+        <header class="topbar">
+          <div>
+            <p class="breadcrumb">Inicio / Trabajadores</p>
+            <h1>Gestión de trabajadores</h1>
+          </div>
+
+          <span class="system-status">
+            <span class="status-dot"></span>
+            Sistema electoral
+          </span>
+        </header>
+
+        <!-- BIENVENIDA -->
+        <section class="welcome-section">
+          <span class="section-label">ADMINISTRACIÓN</span>
+
+          <h2>Trabajadores registrados</h2>
+
+          <p>
+            Administra la información de los trabajadores habilitados para
+            participar en los procesos electorales.
+          </p>
+        </section>
+
+        <!-- ESTADÍSTICAS -->
+        <section class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon workers-icon">♙</div>
+
+            <div>
+              <span>Total de trabajadores</span>
+              <strong id="total-trabajadores">0</strong>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon candidates-icon">♂</div>
+
+            <div>
+              <span>Contrato directo</span>
+              <strong id="total-directos">0</strong>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon votes-icon">♧</div>
+
+            <div>
+              <span>Contrato tercero</span>
+              <strong id="total-terceros">0</strong>
+            </div>
+          </article>
+        </section>
+
+        <!-- FORMULARIO DE REGISTRO -->
+        <section class="page-panel">
+          <div class="panel-header">
+            <div>
+              <span class="section-label">NUEVO REGISTRO</span>
+              <h2>Registrar trabajador</h2>
+            </div>
+          </div>
+
+          <form class="form-grid" id="form-trabajador">
+            <div class="form-group">
+              <label for="dni">DNI</label>
+
+              <input
+                type="text"
+                id="dni"
+                maxlength="8"
+                inputmode="numeric"
+                pattern="[0-9]{8}"
+                placeholder="Ingrese el DNI"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="nombres">Nombres</label>
+
+              <input
+                type="text"
+                id="nombres"
+                placeholder="Ingrese los nombres"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="apellidos">Apellidos</label>
+
+              <input
+                type="text"
+                id="apellidos"
+                placeholder="Ingrese los apellidos"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="genero">Género</label>
+
+              <select id="genero" required>
+                <option value="">Seleccione</option>
+                <option value="MASCULINO">Masculino</option>
+                <option value="FEMENINO">Femenino</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="fecha_nacimiento"> Fecha de nacimiento </label>
+
+              <input type="date" id="fecha_nacimiento" required />
+            </div>
+
+            <div class="form-group">
+              <label for="tipo_contrato">Tipo de contrato</label>
+
+              <select id="tipo_contrato" required>
+                <option value="">Seleccione</option>
+                <option value="DIRECTO">Directo</option>
+                <option value="TERCERO">Tercero</option>
+              </select>
+            </div>
+
+            <div class="form-actions">
+              <button type="reset" class="btn-secondary">Limpiar</button>
+
+              <button
+                type="button"
+                class="btn-secondary"
+                id="btn-cancelar"
+                hidden
+              >
+                Cancelar edición
+              </button>
+
+              <button type="submit" class="btn-primary" id="btn-submit">
+                + Registrar trabajador
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- TABLA DE TRABAJADORES -->
+        <section class="page-panel">
+          <div class="panel-header">
+            <div>
+              <span class="section-label">DIRECTORIO</span>
+              <h2>Lista de trabajadores</h2>
+            </div>
+
+            <span class="record-count" id="cantidad-registros">
+              0 registros
+            </span>
+          </div>
+
+          <!-- BÚSQUEDA Y FILTRO -->
+          <div class="table-toolbar">
+            <input
+              type="search"
+              id="buscar-trabajador"
+              placeholder="Buscar por DNI, nombres o apellidos"
+            />
+
+            <select id="filtro-contrato">
+              <option value="">Todos los contratos</option>
+              <option value="DIRECTO">Directo</option>
+              <option value="TERCERO">Tercero</option>
+            </select>
+          </div>
+
+          <!-- TABLA -->
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>DNI</th>
+                  <th>Apellidos y nombres</th>
+                  <th>Género</th>
+                  <th>Fecha nacimiento</th>
+                  <th>Contrato</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+
+              <tbody id="tabla-trabajadores">
+                <!-- Los trabajadores se cargarán desde MySQL -->
+              </tbody>
+            </table>
+          </div>
+
+          <p class="table-note">
+            La información se obtiene directamente de la base de datos.
+          </p>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+          <span>© 2026 Grupo Javal</span>
+
+          <span>Sistema de gestión electoral</span>
+        </footer>
+      </main>
+    </div>
+    <!-- MODAL DE CONFIRMACIÓN -->
+    <div class="modal-overlay" id="modal-confirmacion">
+      <div class="modal-dialog">
+        <div class="modal-icono" id="modal-icono">
+          <span>?</span>
+        </div>
+
+        <h3 id="modal-titulo">¿Estás seguro?</h3>
+
+        <p id="modal-mensaje">Confirma esta acción para continuar.</p>
+
+        <div class="modal-actions">
+          <button type="button" id="modal-cancelar">Cancelar</button>
+
+          <button type="button" id="modal-confirmar">Confirmar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="notificaciones" class="notifications-container"></div>
+
+    <script src="/js/trabajadores.js" defer></script>
+  </body>
+</html>

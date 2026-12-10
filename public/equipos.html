@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grupo Javal | Equipos electorales</title>
+    <link rel="stylesheet" href="/css/home.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="logo">
+          <div class="logo-icon">GJ</div>
+          <div class="logo-text">
+            <h2>GRUPO JAVAL</h2>
+            <span>Sistema Electoral</span>
+          </div>
+        </div>
+
+        <div class="menu-title">MENÚ PRINCIPAL</div>
+
+        <nav class="menu">
+          <a href="/home" class="menu-item">
+            <span class="menu-icon">▦</span>
+            <span>Inicio</span>
+          </a>
+
+          <a href="/trabajadores" class="menu-item">
+            <span class="menu-icon">♙</span>
+            <span>Trabajadores</span>
+          </a>
+
+          <a href="/equipos" class="menu-item active">
+            <span class="menu-icon">▤</span>
+            <span>Equipos electorales</span>
+          </a>
+
+          <a href="/sufragio" class="menu-item">
+            <span class="menu-icon">☑</span>
+            <span>Sufragio</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="admin-card">
+            <div class="admin-avatar">AD</div>
+            <div class="admin-info">
+              <strong>Administrador</strong>
+              <span>Panel de gestión</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="breadcrumb">Inicio / Equipos electorales</p>
+            <h1>Gestión electoral</h1>
+          </div>
+
+          <span class="system-status">
+            <span class="status-dot"></span>
+            Sistema electoral
+          </span>
+        </header>
+
+        <section class="welcome-section">
+          <span class="section-label">ADMINISTRACIÓN ELECTORAL</span>
+          <h2>Equipos electorales</h2>
+          <p>
+            Gestiona los procesos electorales, sus candidatos y las propuestas
+            presentadas para cada elección.
+          </p>
+        </section>
+
+        <!-- ESTADÍSTICAS -->
+        <section class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon workers-icon">▤</div>
+            <div>
+              <span>Procesos electorales</span>
+              <strong id="total-procesos">0</strong>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon candidates-icon">♟</div>
+            <div>
+              <span>Candidatos registrados</span>
+              <strong id="total-candidatos">0</strong>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon votes-icon">☷</div>
+            <div>
+              <span>Propuestas registradas</span>
+              <strong id="total-propuestas">0</strong>
+            </div>
+          </article>
+        </section>
+
+        <!-- PROCESOS -->
+        <section class="page-panel">
+          <div class="panel-header">
+            <div>
+              <span class="section-label">MÓDULO 01</span>
+              <h2>Procesos electorales</h2>
+            </div>
+
+            <button type="button" class="btn-primary" id="btn-nuevo-proceso">
+              + Nuevo proceso
+            </button>
+          </div>
+
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Objetivo</th>
+                  <th>Periodo</th>
+                  <th>Fecha de elección</th>
+                  <th>Horario</th>
+                  <th>Creado</th>
+                  <th>Estado</th>
+                  <th>Candidatos</th>
+                  <th>Votos</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+
+              <tbody id="tabla-procesos">
+                <tr>
+                  <td colspan="10" class="empty-cell">Cargando procesos...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="table-note">
+            Un proceso está habilitado para votar solo el día indicado y dentro
+            de su horario, cuando su estado es ACTIVO.
+          </p>
+        </section>
+
+        <!-- CANDIDATOS -->
+        <section class="page-panel">
+          <div class="panel-header">
+            <div>
+              <span class="section-label">MÓDULO 02</span>
+              <h2>Candidatos registrados</h2>
+            </div>
+
+            <button type="button" class="btn-primary" id="btn-nuevo-candidato">
+              + Nuevo candidato
+            </button>
+          </div>
+
+          <div class="table-toolbar">
+            <select id="filtro-candidatos" aria-label="Seleccionar proceso electoral">
+              <option value="">Cargando procesos...</option>
+            </select>
+          </div>
+
+          <div class="candidate-list" id="lista-candidatos"></div>
+
+          <p class="table-note">
+            El proceso seleccionado admite un máximo de cinco candidatos.
+          </p>
+        </section>
+
+        <!-- PROPUESTAS -->
+        <section class="page-panel">
+          <div class="panel-header">
+            <div>
+              <span class="section-label">MÓDULO 03</span>
+              <h2>Propuestas de candidatos</h2>
+            </div>
+
+            <button type="button" class="btn-primary" id="btn-nueva-propuesta">
+              + Nueva propuesta
+            </button>
+          </div>
+
+          <div class="proposal-grid" id="lista-propuestas"></div>
+
+          <p class="table-note">
+            Cada candidato debe registrar al menos tres propuestas. Este dato es
+            referencial y no afecta el conteo de votos.
+          </p>
+        </section>
+
+        <footer class="footer">
+          <span>© 2026 Grupo Javal</span>
+          <span>Sistema de gestión electoral</span>
+        </footer>
+      </main>
+    </div>
+
+    <!-- MODAL DE PROCESO -->
+    <div class="modal-overlay" id="modal-proceso">
+      <div class="modal-dialog modal-form">
+        <h3 id="titulo-modal-proceso">Nuevo proceso</h3>
+        <p>Completa los datos del proceso electoral.</p>
+
+        <form id="form-proceso">
+          <input type="hidden" id="proceso-id" />
+
+          <div class="form-group">
+            <label for="proceso-objetivo">Objetivo</label>
+            <input type="text" id="proceso-objetivo" maxlength="255" required />
+          </div>
+
+          <div class="form-group">
+            <label for="proceso-periodo">Periodo</label>
+            <input type="text" id="proceso-periodo" maxlength="50" placeholder="Ej. 2027 - 2028" required />
+          </div>
+
+          <div class="form-group">
+            <label for="proceso-fecha">Fecha de elección</label>
+            <input type="date" id="proceso-fecha" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="proceso-inicio">Hora de inicio</label>
+              <input type="time" id="proceso-inicio" required />
+            </div>
+
+            <div class="form-group">
+              <label for="proceso-fin">Hora de fin</label>
+              <input type="time" id="proceso-fin" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="proceso-estado">Estado</label>
+            <select id="proceso-estado" required>
+              <option value="PENDIENTE">Pendiente</option>
+              <option value="ACTIVO">Activo</option>
+              <option value="FINALIZADO">Finalizado</option>
+            </select>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" id="cancelar-proceso">Cancelar</button>
+            <button type="submit" class="btn-primary">Guardar proceso</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL DE CANDIDATO -->
+    <div class="modal-overlay" id="modal-candidato">
+      <div class="modal-dialog modal-form">
+        <h3 id="titulo-modal-candidato">Nuevo candidato</h3>
+        <p>Registra el candidato y sus tres propuestas iniciales.</p>
+
+        <form id="form-candidato">
+          <input type="hidden" id="candidato-id" />
+
+          <div class="form-group">
+            <label for="candidato-proceso">Proceso electoral</label>
+            <select id="candidato-proceso" required></select>
+          </div>
+
+          <div class="form-group">
+            <label for="candidato-nombre">Nombre del candidato</label>
+            <input type="text" id="candidato-nombre" maxlength="100" required />
+          </div>
+
+          <div class="form-group">
+            <label for="candidato-slogan">Slogan</label>
+            <input type="text" id="candidato-slogan" maxlength="255" required />
+          </div>
+
+          <div id="grupo-propuestas">
+            <div class="form-group">
+              <label for="propuesta-1">Propuesta 1</label>
+              <input type="text" id="propuesta-1" class="propuesta-input" maxlength="255" required />
+            </div>
+
+            <div class="form-group">
+              <label for="propuesta-2">Propuesta 2</label>
+              <input type="text" id="propuesta-2" class="propuesta-input" maxlength="255" required />
+            </div>
+
+            <div class="form-group">
+              <label for="propuesta-3">Propuesta 3</label>
+              <input type="text" id="propuesta-3" class="propuesta-input" maxlength="255" required />
+            </div>
+          </div>
+
+          <p class="field-help" id="ayuda-propuestas" hidden>
+            Las propuestas se administran desde el módulo de propuestas.
+          </p>
+
+          <div class="modal-actions">
+            <button type="button" id="cancelar-candidato">Cancelar</button>
+            <button type="submit" class="btn-primary">Guardar candidato</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL DE PROPUESTA -->
+    <div class="modal-overlay" id="modal-propuesta">
+      <div class="modal-dialog modal-form">
+        <h3 id="titulo-modal-propuesta">Nueva propuesta</h3>
+        <p>Agrega una propuesta al candidato seleccionado.</p>
+
+        <form id="form-propuesta">
+          <input type="hidden" id="propuesta-id" />
+
+          <div class="form-group">
+            <label for="propuesta-candidato">Candidato</label>
+            <select id="propuesta-candidato" required></select>
+          </div>
+
+          <div class="form-group">
+            <label for="propuesta-descripcion">Descripción</label>
+            <input type="text" id="propuesta-descripcion" maxlength="255" required />
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" id="cancelar-propuesta">Cancelar</button>
+            <button type="submit" class="btn-primary">Guardar propuesta</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL DE CONFIRMACIÓN -->
+    <div class="modal-overlay" id="modal-confirmacion">
+      <div class="modal-dialog">
+        <div class="modal-icono" id="modal-icono">
+          <span>?</span>
+        </div>
+
+        <h3 id="modal-titulo">¿Estás seguro?</h3>
+        <p id="modal-mensaje">Confirma esta acción para continuar.</p>
+
+        <div class="modal-actions">
+          <button type="button" id="modal-cancelar">Cancelar</button>
+          <button type="button" id="modal-confirmar">Confirmar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="notificaciones" class="notifications-container"></div>
+
+    <script src="/js/common.js" defer></script>
+    <script src="/js/equipos.js" defer></script>
+  </body>
+</html>
